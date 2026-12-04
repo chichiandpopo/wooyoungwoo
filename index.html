@@ -218,6 +218,21 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .wcard .cnt-of{color:#e3efff;}
 .role-head .rk{font-size:17px;text-shadow:0 1px 8px rgba(30,70,130,.5);}
 .role-head .re{color:#eaf3ff;}
+
+/* ---- 배우 선택: 하늘 톤 목록 ---- */
+.filter-card{max-width:330px;margin:0 auto;background:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 16px 10px;
+  box-shadow:0 8px 22px rgba(30,70,130,.15);}
+.filter-card .fgroup{grid-template-columns:64px 1fr;gap:10px;margin-bottom:7px;padding-bottom:7px;border-bottom:1px dashed rgba(95,155,216,.3);}
+.filter-card .fgroup:last-child{border-bottom:none;margin-bottom:0;padding-bottom:2px;}
+.filter-card .fgroup.all{border-bottom:none;margin-bottom:6px;}
+.filter-card .fgl{text-align:right;font-family:'Jua',sans-serif;font-weight:400;font-size:13.5px;color:var(--navy);letter-spacing:.5px;}
+.filter-card .frow{gap:5px;}
+.filter-card .fb2{background:#fff;color:var(--navy);border:1.5px solid #cfe2f6;border-radius:999px;padding:4px 12px;font-size:12px;
+  box-shadow:0 2px 6px rgba(30,70,130,.08);}
+.filter-card .fb2.active{background:var(--sky-d);color:#fff;border-color:var(--sky-d);box-shadow:0 3px 8px rgba(61,118,184,.35);}
+.filter-card .btn-all{padding:5px 20px;}
+.filter-card .btn-all.active{background:var(--navy);border-color:var(--navy);}
+@media(min-width:768px){.filter-card{max-width:380px;}.filter-card .fgl{font-size:15px;}.filter-card .fb2{font-size:13px;}}
 </style>
 <link rel="stylesheet" href="notices/archive.css">
 <script>/* 정산판 저장: 화면을 축소하면 얇은 선이 0px이 되어 이미지 저장이 실패하던 문제 방지 */
