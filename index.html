@@ -202,6 +202,20 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
   .wcard .wn{font-size:16px;}.wcard .wc{font-size:28px;}
   .cap-total .tn{font-size:56px;}
 }
+
+/* ---- 정산판: 포스터 분위기 (하늘 그림 + 비눗방울 사진) ---- */
+#captureArea{background:url(img/sky_top.webp) center top/100% auto no-repeat,linear-gradient(180deg,#8cbcec 0%,#6fa7e0 45%,#5f9bd8 100%);}
+.cap-head{padding:6px 0 4px;}
+.cap-title{text-shadow:0 2px 0 rgba(61,118,184,.35),0 4px 16px rgba(30,70,130,.45);}
+.wcard{background:none;box-shadow:none;border:none;padding:0;border-radius:0;}
+.wcard .ph{position:relative;width:92%;aspect-ratio:4/5;margin:0 auto 7px;border-radius:8px;background-position:center top;
+  border:2.5px solid rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(30,70,130,.35),0 0 0 4px rgba(255,255,255,.18);}
+.wcard .ph::after{content:'';position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(95,155,216,.28) 100%);}
+.wcard .wn{color:#fff;text-shadow:0 1px 6px rgba(30,70,130,.55);}
+.wcard .wc{color:#fff;text-shadow:0 2px 8px rgba(30,70,130,.45);}
+.wcard .cnt-of{color:#e3efff;}
+.role-head .rk{font-size:17px;text-shadow:0 1px 8px rgba(30,70,130,.5);}
+.role-head .re{color:#eaf3ff;}
 </style>
 <link rel="stylesheet" href="notices/archive.css">
 <script>/* 정산판 저장: 화면을 축소하면 얇은 선이 0px이 되어 이미지 저장이 실패하던 문제 방지 */
