@@ -134,12 +134,10 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .role-block.half{width:50%;}
 .role-block.quarter{width:25%;}
 .role-head{display:flex;align-items:center;gap:6px;margin:16px 2px 8px;}
-.role-head::before,.role-head::after{content:'';flex:1;height:0;border-top:1px solid rgba(255,255,255,0.55);}
+.role-head{justify-content:center;}
 .role-head .rk{font-family:'Jua',sans-serif;font-size:15px;color:#fff;letter-spacing:1px;white-space:nowrap;line-height:1.1;text-align:center;}
-.role-head .re{display:block;font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:1.5px;color:#dceaff;font-weight:500;margin-top:3px;}
-.role-block.quarter .role-head{margin:16px 0 8px;gap:3px;}
-.role-block.quarter .role-head .rk{font-size:12.5px;}
-.role-block.quarter .role-head .re{font-size:5.5px;letter-spacing:0.5px;}
+.role-head .re{display:block;white-space:nowrap;font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:1.5px;color:#dceaff;font-weight:500;margin-top:3px;}
+.role-block.quarter .role-head{gap:3px;}
 .counting-box{display:flex;justify-content:center;gap:6px;margin:0 auto;}
 .count-card{flex:1 1 0;max-width:128px;text-align:center;}
 .counting-box.one .count-card{max-width:128px;}
@@ -150,9 +148,6 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .wcard .wn{font-family:'Jua',sans-serif;font-size:14px;color:var(--navy);letter-spacing:0.5px;}
 .wcard .wc{margin-top:3px;font-family:'Jua',sans-serif;font-size:22px;line-height:1;color:var(--sky-d);}
 .wcard .cnt-of{font-size:12px;color:#8aa3c2;margin-left:1px;}
-.role-block.quarter .wcard{padding:5px 5px 7px;}
-.role-block.quarter .wcard .wn{font-size:12px;}
-.role-block.quarter .wcard .wc{font-size:19px;}
 .ac-join{display:block;font-size:8px;color:#eaf3ff;margin-top:2px;}
 .cap-total{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.5);}
 .cap-total .tl{font-family:'Cinzel',serif;font-weight:700;font-size:19px;letter-spacing:6px;color:#fff;}
@@ -204,9 +199,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
   .seat-input{width:120px;font-size:10.5px;}
   .cap-title{font-size:40px;}
   .role-head .rk{font-size:18px;}.role-head .re{font-size:8px;}
-  .role-block.quarter .role-head .rk{font-size:16px;}.role-block.quarter .role-head .re{font-size:7px;}
   .wcard .wn{font-size:16px;}.wcard .wc{font-size:28px;}
-  .role-block.quarter .wcard .wn{font-size:14px;}.role-block.quarter .wcard .wc{font-size:24px;}
   .cap-total .tn{font-size:56px;}
 }
 </style>
