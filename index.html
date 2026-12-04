@@ -144,13 +144,14 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .counting-box{display:flex;justify-content:center;gap:6px;margin:0 auto;}
 .count-card{flex:1 1 0;max-width:128px;text-align:center;}
 .counting-box.one .count-card{max-width:128px;}
-.wcard{position:relative;background:rgba(255,255,255,0.94);border-radius:14px;padding:9px 4px 8px;
+.wcard{position:relative;background:rgba(255,255,255,0.94);border-radius:14px;padding:5px 5px 8px;
   box-shadow:0 4px 12px rgba(30,70,130,0.18);border:1.5px solid rgba(255,255,255,0.9);}
+.wcard .ph{width:100%;aspect-ratio:4/5;border-radius:10px;background-size:cover;background-position:center top;background-color:#dbe9f8;margin-bottom:6px;}
 .wcard svg{width:34px;height:20px;display:block;margin:0 auto 3px;}
 .wcard .wn{font-family:'Jua',sans-serif;font-size:14px;color:var(--navy);letter-spacing:0.5px;}
 .wcard .wc{margin-top:3px;font-family:'Jua',sans-serif;font-size:22px;line-height:1;color:var(--sky-d);}
 .wcard .cnt-of{font-size:12px;color:#8aa3c2;margin-left:1px;}
-.role-block.quarter .wcard{padding:8px 2px 7px;}
+.role-block.quarter .wcard{padding:5px 5px 7px;}
 .role-block.quarter .wcard .wn{font-size:12px;}
 .role-block.quarter .wcard .wc{font-size:19px;}
 .ac-join{display:block;font-size:8px;color:#eaf3ff;margin-top:2px;}
@@ -416,11 +417,13 @@ document.getElementById('filters').innerHTML=
 
 /* ---------- render: counting cards ---------- */
 const ROLE_EN={youngwoo:'WOO YOUNG-WOO',junho:'LEE JUN-HO',myeongseok:'JUNG MYEONG-SEOK',suyeon:'CHOI SU-YEON',minwoo:'KWON MIN-WOO',gwangho:'WOO GWANG-HO',grami:'DONG GEU-RA-MI',sumi:'TAE SU-MI',seonyoung:'HAN SEON-YOUNG'};
+const PHOTO={'홍나현':'hongnahyun','김이후':'kimihu','원태민':'wontaemin','이재환':'leejaehwan','양승리':'yangseungri','온주완':'onjuwan','금보미':'geumbomi','김효성':'kimhyoseong','이한밀':'leehanmil','김주호':'kimjuho','이예지':'leeyeji','박세미':'parksemi','오진영':'ohjinyoung','이미경':'leemikyung'};
+const ph=a=>PHOTO[a]?`<div class="ph" style="background-image:url(photos/${PHOTO[a]}.webp)"></div>`:WHALE;
 const WHALE='<svg viewBox="0 0 68 40" aria-hidden="true"><path d="M4 22 C6 12 18 6 32 7 C46 8 56 16 58 24 C61 21 64 17 66 15 C66 22 64 27 60 30 C55 35 44 37 32 36 C18 35 7 31 4 22 Z" fill="#7fb3e8"/><path d="M8 25 C16 31 30 33 44 31" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/><circle cx="16" cy="18" r="1.8" fill="#1f3f6e"/><path d="M26 6 C25 2 23 0 21 0 M26 6 C27 2 29 0 31 0" stroke="#7fb3e8" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 document.getElementById('countingSection').innerHTML=ROLES.map(r=>{
   const cls=r.actors.length===1?' quarter':r.actors.length===2?' half':'';
   return `<div class="role-block${cls}"><div class="role-head"><span class="rk">${r.label}<span class="re">${ROLE_EN[r.key]||''}</span></span></div><div class="counting-box" id="box-${r.key}">${
-    r.actors.map((a,i)=>`<div class="count-card" id="card-${r.key}-${i}"><div class="wcard">${WHALE}<div class="wn">${a}</div><div class="wc"><span id="cnt-${r.key}-${i}">0</span><span id="tot-${r.key}-${i}" class="cnt-of">/0</span></div></div>${JOIN_NOTE[ak(r.key,a)]?`<span class="ac-join">${JOIN_NOTE[ak(r.key,a)]}</span>`:''}</div>`).join('')
+    r.actors.map((a,i)=>`<div class="count-card" id="card-${r.key}-${i}"><div class="wcard">${ph(a)}<div class="wn">${a}</div><div class="wc"><span id="cnt-${r.key}-${i}">0</span><span id="tot-${r.key}-${i}" class="cnt-of">/0</span></div></div>${JOIN_NOTE[ak(r.key,a)]?`<span class="ac-join">${JOIN_NOTE[ak(r.key,a)]}</span>`:''}</div>`).join('')
   }</div></div>`;}).join('');
 
 /* ===================================================================== */
