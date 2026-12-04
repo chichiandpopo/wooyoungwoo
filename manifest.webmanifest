@@ -1,0 +1,29 @@
+{
+ "name": "우영우",
+ "short_name": "우영우",
+ "start_url": "./",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#5f9bd8",
+ "theme_color": "#5f9bd8",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
