@@ -235,7 +235,6 @@ P.createPattern=function(img,rep){if(img&&('width' in img)&&(!img.width||!img.he
     <div class="musical">MUSICAL</div>
     <div class="title-kr"><span>이상한</span><span>변호사</span><span>우영우</span></div>
     <div class="tagline">똑바로 읽어도<br>거꾸로 읽어도<br><b>우영우</b>입니다</div>
-    <div class="emo">🕊️🍅🇨🇭💫👳🍙</div>
     <div class="venue-line">2027.1.17 – 2.6<i>|</i>티켓링크 1975 씨어터</div>
     <div class="ticket-row" id="ticketRow"></div>
   </header>
@@ -257,7 +256,6 @@ P.createPattern=function(img,rep){if(img&&('width' in img)&&(!img.width||!img.he
       <div class="cap-musical">MUSICAL</div>
       <div class="cap-title">이상한 변호사 우영우</div>
       <div class="cap-sub"><b>2027.01.17 – 02.06</b>티켓링크 1975 씨어터</div>
-      <div class="cap-emo">🕊️🍅🇨🇭💫👳🍙</div>
     </div>
     <div id="countingSection" class="cast-wrap"></div>
     <div class="seat-map-section">
@@ -405,7 +403,7 @@ document.getElementById('filters').innerHTML=
     html+=`<div class="row" data-sid="${s.sid}">
       <div class="cell info ${dc}"><div class="d">${s.m}/${String(s.d).padStart(2,'0')}</div><div class="w">${DOW[s.dow]} ${s.time}</div>${ev}</div>
       ${cells}
-      <div class="cell"><button class="copy-btn" onclick="copyCast('${s.sid}')" title="복사">🧶</button></div>
+      <div class="cell"><button class="copy-btn" onclick="copyCast('${s.sid}')" title="복사">🐬</button></div>
       <div class="seat-line">
         <div class="seat-tags" id="tags-${s.sid}"></div>
         <div class="seat-input-row"><input class="seat-input" id="inp-${s.sid}" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="characters" placeholder="좌석 B-7-10"><button class="seat-ok-btn" onclick="confirmSeat('${s.sid}')">✓</button></div>
@@ -646,11 +644,11 @@ document.querySelectorAll('.seat-input').forEach(inp=>{
 
 /* ---------- copy ---------- */
 function copyText(text,btn){
-  const ok=()=>{if(btn){btn.textContent='✅';setTimeout(()=>btn.textContent='🧶',1500);}};
+  const ok=()=>{if(btn){btn.textContent='✅';setTimeout(()=>btn.textContent='🐬',1500);}};
   const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
     ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';document.body.appendChild(ta);
     ta.focus();ta.select();ta.setSelectionRange(0,text.length);const r=document.execCommand('copy');document.body.removeChild(ta);if(r){ok();return true;}}catch(e){}return false;};
-  const fail=()=>{if(!fallback()){if(btn){btn.textContent='⚠️';setTimeout(()=>btn.textContent='🧶',1500);}prompt('복사가 자동으로 안 돼요. 아래 텍스트를 직접 복사해주세요:',text);}};
+  const fail=()=>{if(!fallback()){if(btn){btn.textContent='⚠️';setTimeout(()=>btn.textContent='🐬',1500);}prompt('복사가 자동으로 안 돼요. 아래 텍스트를 직접 복사해주세요:',text);}};
   if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok).catch(fail);
   else fail();
 }

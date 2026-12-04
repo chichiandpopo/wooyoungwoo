@@ -4,6 +4,7 @@
 .np-root[data-np=narziss]{--np-ink:#3b2e2a;--np-soft:#6b5a4c;--np-ac:#4e3550;--np-on:#fff8ea;--np-gold:#a8823e;--np-card:rgba(255,251,240,.82);--np-line:rgba(168,130,62,.35);--np-seg:rgba(255,251,240,.55);--np-fH:'Gowun Batang',serif}
 .np-root[data-np=othello]{--np-ink:#f3ebe1;--np-soft:#c9b8a8;--np-ac:#e2c26b;--np-on:#3a1c1f;--np-gold:#e2c26b;--np-card:rgba(60,32,36,.6);--np-line:rgba(226,194,107,.22);--np-seg:rgba(40,20,24,.45);--np-fH:'Song Myung',serif}
 .np-root[data-np=agatha]{--np-ink:#2b1712;--np-soft:#8a7360;--np-ac:#b0242b;--np-on:#fffaf1;--np-gold:#a8854c;--np-card:#fffaf1;--np-line:#a8854c;--np-seg:rgba(255,250,241,.9);--np-fH:'Gowun Batang',serif}
+.np-root[data-np=wooyoungwoo]{--np-ink:#1f3f6e;--np-soft:#5b7aa3;--np-ac:#3d76b8;--np-on:#fff;--np-gold:#5f9bd8;--np-card:rgba(251,253,255,.95);--np-line:rgba(61,118,184,.3);--np-seg:rgba(255,255,255,.85);--np-fH:'Jua','Noto Sans KR',sans-serif}
 body.np-on .content:not(#np){display:none!important}
 #np[hidden]{display:none!important}
 .np-tabs{display:flex;justify-content:center;gap:6px;max-width:720px;margin:0 auto 14px;padding:0 10px;flex-wrap:wrap}
