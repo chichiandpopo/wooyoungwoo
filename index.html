@@ -32,8 +32,10 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 
 /* ---------- HERO ---------- */
 .hero{text-align:center;padding:4px 0 4px;position:relative;}
-.hero-art{position:relative;container-type:inline-size;width:100%;aspect-ratio:1080/800;border-radius:18px;overflow:hidden;
-  background:#8dbdec url(hero.webp) center/cover no-repeat;box-shadow:0 10px 28px rgba(30,70,130,0.28);}
+.hero-art{position:relative;container-type:inline-size;width:calc(100% + 28px);margin:-14px -14px 0;aspect-ratio:1080/800;
+  background:url(hero.webp) center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 88%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 6%,#000 88%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect;}
 .hero-art>*{position:absolute;left:0;right:0;text-align:center;color:#fff;}
 .musical{top:11.5%;left:-2%;font-family:'Cinzel',serif;font-weight:500;font-size:3.4cqw;letter-spacing:0.7cqw;text-shadow:0 1px 6px rgba(40,90,160,0.35);}
 .title-kr{top:17%;left:-3%;font-family:'Jua',sans-serif;font-size:10.4cqw;line-height:1.17;letter-spacing:0.3cqw;
