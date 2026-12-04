@@ -101,7 +101,7 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .cell.info.mat .d,.cell.info.mat .w{color:var(--green);}
 .event-tag{display:block;font-size:7px;font-weight:700;color:var(--sky-d);margin-top:1px;white-space:nowrap;text-decoration:none;}
 .event-tag.pv{display:inline-block;color:#fff;background:var(--sky-m);border-radius:5px;padding:0 4px;letter-spacing:0.5px;}
-.pill{display:inline-block;font-size:8px;font-weight:700;padding:1px 2px;border-radius:4px;letter-spacing:-0.5px;
+.pill{display:inline-block;font-size:8px;font-weight:700;padding:1px 2px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(95,155,216,.18);letter-spacing:-0.5px;
   white-space:nowrap;max-width:100%;overflow:hidden;line-height:1.4;}
 .fb{display:block;width:fit-content;margin:1px auto 0;font-size:6px;font-weight:700;background:var(--sky-d);color:#fff;
   padding:0 3px;border-radius:5px;line-height:1.4;}
@@ -220,19 +220,19 @@ body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);min-height:100vh;pad
 .role-head .re{color:#eaf3ff;}
 
 /* ---- 배우 선택: 하늘 톤 목록 ---- */
-.filter-card{max-width:330px;margin:0 auto;background:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 16px 10px;
+.filter-card{background:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 16px 10px;
   box-shadow:0 8px 22px rgba(30,70,130,.15);}
-.filter-card .fgroup{grid-template-columns:64px 1fr;gap:10px;margin-bottom:7px;padding-bottom:7px;border-bottom:1px dashed rgba(95,155,216,.3);}
+.filter-card .fgroup{grid-template-columns:60px 136px;justify-content:center;gap:8px;margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed rgba(95,155,216,.3);}
 .filter-card .fgroup:last-child{border-bottom:none;margin-bottom:0;padding-bottom:2px;}
 .filter-card .fgroup.all{border-bottom:none;margin-bottom:6px;}
-.filter-card .fgl{text-align:right;font-family:'Jua',sans-serif;font-weight:400;font-size:13.5px;color:var(--navy);letter-spacing:.5px;}
+.filter-card .fgl{text-align:right;font-family:'Jua',sans-serif;font-weight:400;font-size:11.5px;color:var(--navy);letter-spacing:.5px;}
 .filter-card .frow{gap:5px;}
-.filter-card .fb2{background:#fff;color:var(--navy);border:1.5px solid #cfe2f6;border-radius:999px;padding:4px 12px;font-size:12px;
+.filter-card .fb2{background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-size:10.5px;
   box-shadow:0 2px 6px rgba(30,70,130,.08);}
-.filter-card .fb2.active{background:var(--sky-d);color:#fff;border-color:var(--sky-d);box-shadow:0 3px 8px rgba(61,118,184,.35);}
-.filter-card .btn-all{padding:5px 20px;}
+.filter-card .fb2.active{background:var(--act);color:#fff;border-color:var(--act);box-shadow:0 3px 8px rgba(61,118,184,.35);}
+.filter-card .btn-all{padding:4px 16px;--bg:#fff;--fg:var(--navy);--line:#cfe2f6;}
 .filter-card .btn-all.active{background:var(--navy);border-color:var(--navy);}
-@media(min-width:768px){.filter-card{max-width:380px;}.filter-card .fgl{font-size:15px;}.filter-card .fb2{font-size:13px;}}
+@media(min-width:768px){.filter-card .fgroup{grid-template-columns:76px 170px;}.filter-card .fgl{font-size:13px;}.filter-card .fb2{font-size:12px;}}
 </style>
 <link rel="stylesheet" href="notices/archive.css">
 <script>/* 정산판 저장: 화면을 축소하면 얇은 선이 0px이 되어 이미지 저장이 실패하던 문제 방지 */
@@ -364,11 +364,12 @@ const ak=(role,actor)=>role+':'+actor;
 
 const ACTOR_STYLE={};
 (function(){
-  const total=ROLES.reduce((s,r)=>s+r.actors.length,0); let i=0;
-  ROLES.forEach(r=>r.actors.forEach(a=>{
-    const h=Math.round(i*360/total+6)%360;
-    ACTOR_STYLE[ak(r.key,a)]={bg:`hsl(${h},38%,89%)`,fg:`hsl(${h},52%,26%)`,act:`hsl(${h},45%,36%)`,line:`hsl(${h},35%,72%)`};
-    i++;
+  // 투톤: 더블캐스트 첫 배우 하늘색 · 두 번째 배우 연보라 · 원캐스트 흰색
+  const SKY={bg:'#d9eafb',fg:'#1f3f6e',act:'#3d76b8',line:'#a9cbef'};
+  const CREAM={bg:'#e9e5fb',fg:'#463c86',act:'#7466c4',line:'#cdc6f2'}; // 연보라
+  const WHITE={bg:'#ffffff',fg:'#4a5d78',act:'#5f9bd8',line:'#d6e4f3'};
+  ROLES.forEach(r=>r.actors.forEach((a,i)=>{
+    ACTOR_STYLE[ak(r.key,a)]=r.actors.length===1?WHITE:(i%2===0?SKY:CREAM);
   }));
 })();
 
