@@ -677,6 +677,7 @@ function copyCast(sid){
   const s=SHOW_LIST.find(x=>x.sid===sid);if(!s)return;
   let text=`뮤지컬 이상한 변호사 우영우\n${s.m}/${s.d} ${DOW[s.dow]} ${s.time}\n${s.cast.join(' ')}`;
   if(s.ev.length)text+='\n'+s.ev.map(e=>e.label).join(', ');
+  {const row=document.querySelector(`.row[data-sid="${sid}"]`);const ex=row?[...row.querySelectorAll('.np-ev')].map(t=>t.textContent.trim()).filter(l=>l&&!text.split('\n').slice(3).join(', ').split(', ').includes(l)):[];if(ex.length)text+=(text.split('\n').length>3?', ':'\n')+[...new Set(ex)].join(', ');}
   copyText(text,document.querySelector(`.row[data-sid="${sid}"] .copy-btn`));
 }
 
